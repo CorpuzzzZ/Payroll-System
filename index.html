@@ -1,0 +1,242 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Payroll System</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-body-secondary">
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <div
+            class="card border border-0 mt-5 shadow-sm w-100 justify-content-center text-center text-primary"
+            style="height: 10rem"
+          >
+            <h1>Payroll System</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col" id="display">
+          <div class="card p-4 border border-0 mt-5 shadow-sm">
+            <div class="row">
+              <div class="col-6">
+                <div class="fw-bold">Employee Name</div>
+                <input type="text" class="form-control" id="iname" />
+              </div>
+              <div class="col-6">
+                <div class="row">
+                  <div class="col-6">
+                    <div class="fw-bold">Hourly Rate (₱)</div>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="ihr"
+                      step="0.01"
+                      min="0"
+                    />
+                  </div>
+                  <div class="col-6">
+                    <div class="fw-bold">Hours Worked</div>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="ihw"
+                      step="0.5"
+                      min="0"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="container p-0 mt-3">
+              <div class="row">
+                <div class="col">
+                  <div class="card">
+                    <button class="btn btn-outline-primary" id="ibtn">
+                      Calculate Payroll
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div
+            class="card mt-5 p-4 mb-5 border border-0 shadow-sm d-none"
+            id="paySlip"
+          >
+            <div class="container">
+              <div class="p-4">
+                <h2 class="text-primary text-center">Pay Slip</h2>
+                <h6 class="text-secondary text-center">
+                  Employee Payroll Summary
+                </h6>
+              </div>
+            </div>
+            <div class="container">
+              <div class="container">
+                <div class="text-secondary fw-semibold">Employee Name</div>
+                <h3 class="fw-bold" id="employeeName"></h3>
+
+                <div
+                  class="card mt-3 row-gap-2 pt-3 pb-3 rounded-0 border-start-0 border-end-0"
+                >
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="text-secondary fw-semibold">Gross Pay</div>
+                    </div>
+                    <div class="col-6">
+                      <div
+                        class="text-end text-secondary fw-semibold"
+                        id="grossPay"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="text-secondary fw-semibold">Tax (20%)</div>
+                    </div>
+                    <div class="col-6">
+                      <div
+                        class="text-end text-secondary fw-semibold"
+                        id="tax"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="text-secondary fw-semibold">SSS</div>
+                    </div>
+                    <div class="col-6">
+                      <div
+                        class="text-end text-secondary fw-semibold"
+                        id="sss"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="text-secondary fw-semibold">PhilHealth</div>
+                    </div>
+                    <div class="col-6">
+                      <div
+                        class="text-end text-secondary fw-semibold"
+                        id="philHealth"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="text-secondary fw-semibold">Pag-IBIG</div>
+                    </div>
+                    <div class="col-6">
+                      <div
+                        class="text-end text-secondary fw-semibold"
+                        id="pag_Ibig"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="container p-0 pt-3">
+                  <div class="row">
+                    <div class="col-6">
+                      <h4>Net Pay</h4>
+                    </div>
+                    <div class="col-6">
+                      <div
+                        class="text-end text-success fs-4 fw-bold"
+                        id="netPay"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const nameInput = document.getElementById("iname");
+      const hrInput = document.getElementById("ihr");
+      const hwInput = document.getElementById("ihw");
+      const btn = document.getElementById("ibtn");
+
+      const sss = 750;
+      const philHealth = 500;
+      const pagIbig = 800;
+
+      function formatCurrency(num) {
+        return (
+          "₱" +
+          Number(num).toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })
+        );
+      }
+
+      btn.addEventListener("click", function () {
+        const employeeName = nameInput.value.trim() || "No Name";
+        const hourlyRate = Number(hrInput.value) || 0;
+        const hoursWorked = Number(hwInput.value) || 0;
+
+        const grossPay = hourlyRate * hoursWorked;
+        const annualPay = grossPay * 12;
+
+        let tax = 0;
+        let netPay = grossPay;
+        let isExempt = annualPay < 250000;
+
+        if (!isExempt) {
+          tax = grossPay * 0.2;
+          netPay = grossPay - tax - sss - philHealth - pagIbig;
+
+          document.getElementById("tax").innerHTML = formatCurrency(tax);
+          document.getElementById("sss").innerHTML = formatCurrency(sss);
+          document.getElementById("philHealth").innerHTML =
+            formatCurrency(philHealth);
+          document.getElementById("pag_Ibig").innerHTML =
+            formatCurrency(pagIbig);
+        } else {
+          document.getElementById("tax").innerHTML = "N/A";
+          document.getElementById("sss").innerHTML = "N/A";
+          document.getElementById("philHealth").innerHTML = "N/A";
+          document.getElementById("pag_Ibig").innerHTML = "N/A";
+        }
+
+        document.getElementById("employeeName").innerHTML = employeeName;
+        document.getElementById("grossPay").innerHTML =
+          formatCurrency(grossPay);
+        document.getElementById("netPay").innerHTML = formatCurrency(netPay);
+
+        // Show payslip
+        document.getElementById("paySlip").classList.remove("d-none");
+      });
+    </script>
+  </body>
+</html>
